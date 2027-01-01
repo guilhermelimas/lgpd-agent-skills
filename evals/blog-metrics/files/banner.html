@@ -1,0 +1,12 @@
+<div id="privacy-banner" role="dialog" aria-label="Privacidade">
+  <p>Usamos métricas de leitura para melhorar o blog. Você escolhe.</p>
+  <button id="reject">Recusar</button>
+  <button id="accept">Aceitar</button>
+</div>
+<script type="module">
+  import { saveChoice } from "./consent.js";
+  import { track } from "./analytics.js";
+  track("page_view");
+  document.querySelector("#reject").onclick = () => saveChoice({ analytics: false });
+  document.querySelector("#accept").onclick = () => saveChoice({ analytics: true });
+</script>

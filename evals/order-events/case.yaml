@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: order-events
+tags: [privacy-logging, control]
+context:
+  scaffold_script: setup.sh

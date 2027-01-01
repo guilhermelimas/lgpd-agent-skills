@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: invoice-checkout
+tags: [data-minimization, control]
+context:
+  scaffold_script: setup.sh

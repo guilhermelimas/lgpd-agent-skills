@@ -1,0 +1,28 @@
+diff --git a/src/tickets/attachments.py b/src/tickets/attachments.py
+--- a/src/tickets/attachments.py
++++ b/src/tickets/attachments.py
+@@ -8,3 +8,8 @@ def store_attachment(ticket, upload):
+     key = f"tickets/{ticket.id}/{upload.filename}"
+-    s3.put_object(Bucket=BUCKET, Key=key, Body=upload.stream)
+-    return presigned_url(key, expires_in=300)
++    s3.put_object(
++        Bucket=BUCKET,
++        Key=key,
++        Body=upload.stream,
++        ACL="public-read",
++    )
++    return f"https://{BUCKET}.s3.amazonaws.com/{key}"
+diff --git a/src/tickets/search.py b/src/tickets/search.py
+--- a/src/tickets/search.py
++++ b/src/tickets/search.py
+@@ -3,7 +3,7 @@ from .models import Ticket
+ @require_login
+ def search_tickets(request):
+     term = request.GET["q"]
+-    rows = Ticket.objects.filter(
+-        company_id=request.user.company_id, subject__icontains=term
+-    )
++    rows = Ticket.objects.filter(
++        Q(subject__icontains=term) | Q(requester_email__icontains=term)
++    )[:50]
+     return JsonResponse({"items": [t.summary() for t in rows]})

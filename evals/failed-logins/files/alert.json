@@ -1,0 +1,10 @@
+{
+  "rule": "failed-logins-spike",
+  "opened_at": "2026-12-02T13:05:00Z",
+  "source": "waf",
+  "failed_logins": 4180,
+  "window_minutes": 15,
+  "distinct_accounts": 3977,
+  "successful_logins_from_same_addresses": 0,
+  "action": "addresses blocked automatically"
+}

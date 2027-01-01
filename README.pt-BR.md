@@ -22,7 +22,19 @@ A LGPD também vira código. O projeto transforma princípios de privacidade em 
 
 ## Como usar
 
+### Claude Code
+
+```
+/plugin install lgpd --marketplace guilhermelimas/lgpd-agent-skills
+```
+
+O comando único exige o Claude Code 2.1.275 ou mais recente. Em versões anteriores, rode `/plugin marketplace add guilhermelimas/lgpd-agent-skills` e depois `/plugin install lgpd@hocguard`. As skills aparecem como `lgpd:lgpd-audit`, `lgpd:privacy-logging` e assim por diante.
+
+### Codex e outros agentes
+
 Clone o repositório e copie as pastas de skills desejadas, com seus arquivos, para o diretório reconhecido pelo seu agente (ex.: .claude/skills ou .agents/skills quando suportado). Consulte a configuração do agente.
+
+### Exemplo de pedido
 
 > Use a skill lgpd-audit para revisar este pull request. Identifique riscos LGPD, cite arquivos e linhas, use dados sintéticos, informe controles não verificados e proponha correções. Não faça deploy.
 
@@ -30,8 +42,8 @@ Clone o repositório e copie as pastas de skills desejadas, com seus arquivos, p
 
 Cada controle recebe PASS (evidência suficiente), FAIL (falha demonstrada), UNKNOWN (evidência insuficiente) ou NOT_APPLICABLE (justificado). A severidade é baseada no risco, não apenas na ausência de documentação.
 
-- [Schema JSON](schemas/report.schema.json) e [exemplo](examples/report.json).
-- [Casos de avaliação](tests/cases.json): expectativas propostas para testar agentes, não resultados medidos de benchmarks.
+- [Schema JSON](skills/lgpd-audit/assets/report.schema.json) e [exemplo](skills/lgpd-audit/assets/report.example.json).
+- [Casos de avaliação](evals/README.md): 22 casos sintéticos, um com defeito e um de controle por skill, para mostrar tanto o problema que passou quanto o alarme falso. Não são um benchmark entre modelos.
 - [Escopo legal e fontes](docs/legal-scope.md).
 - Validação local: `python3 scripts/validate.py` e `python3 -m unittest discover -s tests -v`.
 

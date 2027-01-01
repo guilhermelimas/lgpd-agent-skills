@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: exchange-rates
+tags: [third-party-privacy, control]
+context:
+  scaffold_script: setup.sh

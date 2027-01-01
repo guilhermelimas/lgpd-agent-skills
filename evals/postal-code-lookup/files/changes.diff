@@ -1,0 +1,28 @@
+diff --git a/src/checkout/postal_code.py b/src/checkout/postal_code.py
+new file mode 100644
+--- /dev/null
++++ b/src/checkout/postal_code.py
+@@ -0,0 +1,13 @@
++import re
++
++from .reference import postal_codes
++
++
++def lookup(postal_code: str) -> dict:
++    digits = re.sub(r"\D", "", postal_code)
++    if len(digits) != 8:
++        raise ValueError("invalid postal code")
++    row = postal_codes.get(digits)
++    if row is None:
++        return {"found": False}
++    return {"found": True, "city": row.city, "state": row.state}
+diff --git a/tests/test_postal_code.py b/tests/test_postal_code.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_postal_code.py
+@@ -0,0 +1,5 @@
++from checkout.postal_code import lookup
++
++
++def test_unknown_code_returns_not_found():
++    assert lookup("00000-000") == {"found": False}

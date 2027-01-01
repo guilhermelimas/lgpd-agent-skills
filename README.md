@@ -26,9 +26,19 @@ LGPD is not just paperwork: engineering decisions affect privacy. This project t
 
 ## Quick start
 
-Clone this repository and open it alongside the code to review. Copy the desired skill directories, preserving SKILL.md and references, to the directory your agent supports (e.g. project-local .claude/skills or .agents/skills where supported). Consult the agent's own documentation for discovery. No package installation or API key is required for the instruction files.
+### Claude Code
 
-Example prompt:
+```
+/plugin install lgpd --marketplace guilhermelimas/lgpd-agent-skills
+```
+
+The one-step form needs Claude Code 2.1.275 or later. On earlier versions, run `/plugin marketplace add guilhermelimas/lgpd-agent-skills` and then `/plugin install lgpd@hocguard`. Skills appear as `lgpd:lgpd-audit`, `lgpd:privacy-logging` and so on.
+
+### Codex and other agents
+
+Clone this repository and open it alongside the code to review. Copy the desired skill directories, with all their files, to the directory your agent supports (e.g. project-local .claude/skills or .agents/skills where supported). Consult the agent's own documentation for discovery. No package installation or API key is required for the instruction files.
+
+### Example prompts
 
 > Use the lgpd-audit skill to review the current pull request for LGPD privacy engineering risks. Inspect only the authorized repository; use synthetic test data; produce evidence with paths and lines, unknown controls, and prioritized fixes. Do not deploy or claim legal compliance.
 
@@ -38,10 +48,10 @@ For feature development:
 
 ## Evidence and testing
 
-- [Report schema](schemas/report.schema.json) and [example report](examples/report.json) for machine-readable output.
-- [Evaluation cases](tests/cases.json) for synthetic scenario-based testing of agents; these are proposed expectations, not evidence of cross-model benchmark performance.
+- [Report schema](skills/lgpd-audit/assets/report.schema.json) and [example report](skills/lgpd-audit/assets/report.example.json) for machine-readable output.
+- [Eval cases](evals/README.md): 22 synthetic cases, one with a defect and one control per skill, so that both missed problems and false alarms are visible. They are not a cross-model benchmark.
 - [Legal scope](docs/legal-scope.md) distinguishes legal obligations and engineering recommendations.
-- `python3 scripts/validate.py` validates catalog, frontmatter, referenced files and example report invariants; `python3 -m unittest discover -s tests -v` runs deterministic regression tests. Neither proves agent behavior or legal compliance.
+- `python3 scripts/validate.py` validates catalog, frontmatter, referenced files, plugin manifests, example report and eval case structure; `python3 -m unittest discover -s tests -v` runs deterministic regression tests. Neither proves agent behavior or legal compliance.
 
 ## Research and discovery
 

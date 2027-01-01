@@ -1,0 +1,5 @@
+protocol,received_at,right,answered_at,outcome
+2026-041,2026-10-05,access_simplified,2026-10-05,answered
+2026-042,2026-10-09,correction,2026-10-13,done
+2026-043,2026-10-20,access_complete,2026-10-29,answered
+2026-044,2026-11-03,erasure,2026-11-10,partial: invoices kept by tax obligation

@@ -1,39 +1,17 @@
 # Publicação e descoberta / Publishing and discovery
 
-## GitHub
+## Releasing a version
 
-Create a public repository named `lgpd-agent-skills` (suggested owner: `guilhermelimas`). Extract the ZIP and upload the contents, preserving subdirectories and hidden files. Use the included Apache 2.0 license; do not generate a second LICENSE or README.
+1. Work on a branch and open a pull request. The `Validate skills` workflow must pass.
+2. Set the same version in `.claude-plugin/plugin.json`, `catalog.json` and `CITATION.cff`. The validator rejects a mismatch. Claude Code users receive an update only when the plugin version changes.
+3. Run `python3 scripts/validate.py`, `python3 -m unittest discover -s tests -v` and, with Claude Code installed, `claude plugin validate . --strict`.
+4. If a skill changed, run its [eval cases](../evals/README.md) and report model, date and observed failures in the release notes.
+5. Merge, then publish a tagged release from `main` (for example `v0.2.0`), listing changes and limitations.
 
-Suggested repository description:
-
-> Open-source LGPD privacy engineering skills for AI coding agents. Evidence-based Brazilian data protection audits, consent, logging, cookies, DSAR, retention and LLM privacy. By HOC Guard.
-
-Suggested topics (enter them under the repository's About settings):
-
-`lgpd` · `privacy` · `privacy-engineering` · `privacy-by-design` · `data-protection` · `agent-skills` · `ai-agents` · `coding-agents` · `claude-code` · `codex` · `anpd` · `brazil` · `consent-management` · `dsar` · `llm-privacy` · `open-source` · `security-audit` · `devsecops`
-
-Use `assets/cover.png` for README display (already configured); select an appropriate repository social preview separately in GitHub settings if desired. Keep README, AGENTS.md, llms.txt, catalog.json and CITATION.cff at the repository root.
-
-## Git CLI (recommended)
-
-From inside the extracted project directory:
-
-```bash
-git init
-git add .
-git commit -m "Initial release: LGPD Agent Skills v0.1.0"
-git branch -M main
-git remote add origin https://github.com/guilhermelimas/lgpd-agent-skills.git
-git push -u origin main
-```
-
-Review the destination and make sure it is the new repository you own. Use the normal GitHub authentication flow.
-
-Alternatively, use GitHub's Upload files UI. Verify hidden files and all nested directories are present, in particular `.github/workflows/validate.yml`.
+The plugin name (`lgpd`) and the marketplace name (`hocguard`) are part of the install command. Do not rename them.
 
 ## Research and agent discovery
 
-- Publish a tagged release (suggested `v0.1.0`) after verifying the default branch and validation checks. List the skills and limitations in the release notes.
 - Keep the bilingual documentation, descriptive title, citation metadata, legal references and catalog current. Researchers should cite the version and commit.
 - Prefer reproducible evaluation artifacts: share synthetic fixture revisions, test prompts, model versions, dates and observed failures. Do not report benchmark success without measured results.
 - Add a public documentation page or research archive/DOI later if useful; update the canonical repository URL and citation metadata if the owner/name changes.

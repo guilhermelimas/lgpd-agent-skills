@@ -8,7 +8,8 @@
 - [Agent instructions](AGENTS.md): discovery and safe workflow
 - [Catalog](catalog.json): machine-readable skill index
 - [Legal scope](docs/legal-scope.md): official sources and limitations
-- [Report schema](schemas/report.schema.json): structured findings
+- [Report schema](skills/lgpd-audit/assets/report.schema.json): structured findings
+- [Eval cases](evals/README.md): synthetic cases, one defect and one control per skill
 
 ## Skills
 - [lgpd-audit](skills/lgpd-audit/SKILL.md): LGPD privacy engineering audit and deployment gate

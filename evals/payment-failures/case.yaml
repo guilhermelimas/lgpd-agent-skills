@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: payment-failures
+tags: [privacy-logging, defect]
+context:
+  scaffold_script: setup.sh

@@ -1,0 +1,12 @@
+{
+  "name": "hocguard",
+  "description": "Privacy engineering plugins by HOC Guard.",
+  "owner": { "name": "HOC Guard" },
+  "plugins": [
+    {
+      "name": "lgpd",
+      "source": "./",
+      "description": "Evidence-based LGPD privacy engineering skills for coding agents."
+    }
+  ]
+}

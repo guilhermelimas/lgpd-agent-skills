@@ -28,3 +28,5 @@ LGPD arts. 6, 7, 11, 18, 37, 46–50. Consult the official sources listed in `re
 
 ## Report
 For every control produce status (PASS, FAIL, UNKNOWN, NOT_APPLICABLE), severity (critical, high, medium, low, info), confidence (high, medium, low), evidence, reason, recommended remediation, concrete verification test, and legal references. Use stable finding IDs. Include scope, revision, tests run/not run and limitations. Severity concerns actual risk; uncertainty alone is not a proven defect. Recommend HOLD for demonstrated release-critical risks; escalate unresolved critical dependencies for review. Only recommend PROCEED for scoped gates supported by evidence; never represent it as legal certification.
+
+When structured output is requested, return JSON that follows `assets/report.schema.json` within this skill; `assets/report.example.json` shows a complete report. Use the same field names and status values in prose reports.

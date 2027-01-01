@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: support-attachments
+tags: [lgpd-audit, defect]
+context:
+  scaffold_script: setup.sh
