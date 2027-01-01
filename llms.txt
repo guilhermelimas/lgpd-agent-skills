@@ -1,0 +1,24 @@
+# LGPD Agent Skills
+
+> Open-source, evidence-based Brazilian LGPD privacy engineering skills for AI coding agents. Technical controls, not legal certification.
+
+## Core
+- [README](README.md): English overview
+- [Português](README.pt-BR.md): documentação
+- [Agent instructions](AGENTS.md): discovery and safe workflow
+- [Catalog](catalog.json): machine-readable skill index
+- [Legal scope](docs/legal-scope.md): official sources and limitations
+- [Report schema](schemas/report.schema.json): structured findings
+
+## Skills
+- [lgpd-audit](skills/lgpd-audit/SKILL.md): LGPD privacy engineering audit and deployment gate
+- [data-minimization](skills/data-minimization/SKILL.md): Data minimization and purpose limitation
+- [consent-management](skills/consent-management/SKILL.md): Consent UX and evidence
+- [sensitive-data](skills/sensitive-data/SKILL.md): Sensitive personal data and access safeguards
+- [privacy-logging](skills/privacy-logging/SKILL.md): Privacy-safe logging and telemetry
+- [cookie-compliance](skills/cookie-compliance/SKILL.md): Cookies, trackers and consent gating
+- [data-subject-rights](skills/data-subject-rights/SKILL.md): Data subject rights request workflows
+- [data-retention](skills/data-retention/SKILL.md): Data lifecycle, deletion and backups
+- [third-party-privacy](skills/third-party-privacy/SKILL.md): Vendors, SaaS and LLM data flows
+- [incident-readiness](skills/incident-readiness/SKILL.md): Incident response and notification readiness
+- [privacy-by-design](skills/privacy-by-design/SKILL.md): Privacy engineering during development

@@ -1,0 +1,97 @@
+{
+  "name": "LGPD Agent Skills",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "language": "en",
+  "jurisdiction": "BR",
+  "skills": [
+    {
+      "name": "lgpd-audit",
+      "title_en": "LGPD privacy engineering audit and deployment gate",
+      "title_pt": "Auditoria de privacidade LGPD e controle pré-deploy",
+      "description": "Audit a repository, PR or deployment for LGPD privacy engineering risks; use for privacy review, data protection audit, evidence-based pre-deploy checks, or when asked for an LGPD checklist.",
+      "path": "skills/lgpd-audit/SKILL.md",
+      "legal_mapping": "LGPD arts. 6, 7, 11, 18, 37, 46–50"
+    },
+    {
+      "name": "data-minimization",
+      "title_en": "Data minimization and purpose limitation",
+      "title_pt": "Minimização de dados e finalidade",
+      "description": "Review forms, database schemas, API payloads, telemetry and data models for unnecessary personal data, excessive required fields and purpose mismatches under LGPD. Use for PRs or designs that collect or reuse personal data.",
+      "path": "skills/data-minimization/SKILL.md",
+      "legal_mapping": "LGPD arts. 6 I–III, 7, 10, 11, 14"
+    },
+    {
+      "name": "consent-management",
+      "title_en": "Consent UX and evidence",
+      "title_pt": "Consentimento, prova e revogação",
+      "description": "Inspect LGPD consent flows, evidence, consent receipts, opt-in defaults, granular purposes, versioning, withdrawal and propagation. Use when implementing or auditing consent, preferences, forms or CMP integration.",
+      "path": "skills/consent-management/SKILL.md",
+      "legal_mapping": "LGPD arts. 5 XII, 7, 8, 9, 11, 14, 18"
+    },
+    {
+      "name": "sensitive-data",
+      "title_en": "Sensitive personal data and access safeguards",
+      "title_pt": "Dados pessoais sensíveis e segurança",
+      "description": "Audit handling of sensitive data under LGPD including health, biometrics, genetics, racial/ethnic origin, religion, political opinion, union or religious/philosophical/political organization membership and sexual life. Review high-risk access and leakage.",
+      "path": "skills/sensitive-data/SKILL.md",
+      "legal_mapping": "LGPD arts. 5 II, 11–13, 46–49"
+    },
+    {
+      "name": "privacy-logging",
+      "title_en": "Privacy-safe logging and telemetry",
+      "title_pt": "Logs, tokens e telemetria",
+      "description": "Audit app, proxy, error reporting, tracing, session replay and analytics for personal data and secrets. Use for logging/observability reviews, privacy leakage and redaction design.",
+      "path": "skills/privacy-logging/SKILL.md",
+      "legal_mapping": "LGPD arts. 6 III, VII–VIII, 46–49"
+    },
+    {
+      "name": "cookie-compliance",
+      "title_en": "Cookies, trackers and consent gating",
+      "title_pt": "Cookies, pixels e rastreadores",
+      "description": "Review cookie banners, CMP, tag managers, pixels, analytics scripts, SDKs, storage and consent-dependent requests. Use for web privacy audits and pre-deploy tracking tests.",
+      "path": "skills/cookie-compliance/SKILL.md",
+      "legal_mapping": "LGPD arts. 6, 7, 8, 9, 18; ANPD cookie guidance"
+    },
+    {
+      "name": "data-subject-rights",
+      "title_en": "Data subject rights request workflows",
+      "title_pt": "Direitos dos titulares e solicitações",
+      "description": "Audit LGPD data subject request workflows including confirmation/access, correction, anonymization/blocking/deletion where applicable, portability, sharing information, withdrawal and review of automated decisions. Use for request handling APIs or DSAR operations.",
+      "path": "skills/data-subject-rights/SKILL.md",
+      "legal_mapping": "LGPD arts. 18–20, 16"
+    },
+    {
+      "name": "data-retention",
+      "title_en": "Data lifecycle, deletion and backups",
+      "title_pt": "Retenção, descarte e backups",
+      "description": "Audit LGPD retention schedules, deletion and anonymization tasks, replicas, caches, search indexes, backups and processors. Use for storage lifecycle, deletion workflows and cleanup jobs.",
+      "path": "skills/data-retention/SKILL.md",
+      "legal_mapping": "LGPD arts. 6 I–III, 15–16, 18, 37, 46"
+    },
+    {
+      "name": "third-party-privacy",
+      "title_en": "Vendors, SaaS and LLM data flows",
+      "title_pt": "Fornecedores, SaaS e LLMs",
+      "description": "Audit personal data sharing through APIs, SDKs, webhooks, processors, subprocessors, cloud and LLM prompts, tools, embeddings or agent traces. Use for vendor inventory, international transfer and AI privacy architecture.",
+      "path": "skills/third-party-privacy/SKILL.md",
+      "legal_mapping": "LGPD arts. 6, 7, 9, 11, 33–39, 46; ANPD Resolution 19/2024"
+    },
+    {
+      "name": "incident-readiness",
+      "title_en": "Incident response and notification readiness",
+      "title_pt": "Incidentes e resposta à ANPD",
+      "description": "Assess LGPD incident response readiness, detection/escalation, evidence, controller/operator roles and risk-based notification timing. Use for tabletop exercises, runbooks and security/privacy release gates.",
+      "path": "skills/incident-readiness/SKILL.md",
+      "legal_mapping": "LGPD arts. 46, 48; ANPD Resolutions 15/2024 and 2/2022"
+    },
+    {
+      "name": "privacy-by-design",
+      "title_en": "Privacy engineering during development",
+      "title_pt": "Privacidade desde a concepção",
+      "description": "Guide developers and coding agents when designing or changing features handling personal data, reviewing PRs, threat modeling, or adding integrations. Prevent LGPD privacy risks by design and default.",
+      "path": "skills/privacy-by-design/SKILL.md",
+      "legal_mapping": "LGPD arts. 6, 7, 11, 14, 18, 37–38, 46–50"
+    }
+  ]
+}

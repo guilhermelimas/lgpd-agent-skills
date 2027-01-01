@@ -1,0 +1,32 @@
+{
+  "scope": "Synthetic login fixture; static review only",
+  "revision": "synthetic-example",
+  "tests_run": [],
+  "limitations": [
+    "No runtime logger or external collector tested"
+  ],
+  "recommendation": "HOLD",
+  "findings": [
+    {
+      "id": "LOG-001",
+      "skill": "privacy-logging",
+      "control": "Avoid raw credentials in logs",
+      "status": "FAIL",
+      "severity": "high",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": "examples/fixtures/login.py:4",
+          "kind": "static",
+          "observation": "Request body is passed directly to logger; synthetic password field can reach sink."
+        }
+      ],
+      "reason": "Confirmed unredacted code path; runtime destination not verified.",
+      "remediation": "Log allowlisted event metadata instead of raw body.",
+      "verification_test": "Run synthetic login and assert password canary is absent from captured logs.",
+      "legal_references": [
+        "LGPD art. 46 (risk-based safeguards)"
+      ]
+    }
+  ]
+}

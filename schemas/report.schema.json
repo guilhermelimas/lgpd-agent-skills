@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LGPD Agent Skills scoped technical audit",
+  "type": "object",
+  "required": [
+    "scope",
+    "revision",
+    "tests_run",
+    "limitations",
+    "recommendation",
+    "findings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string"
+    },
+    "tests_run": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendation": {
+      "enum": [
+        "HOLD",
+        "REVIEW",
+        "PROCEED"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "skill",
+          "control",
+          "status",
+          "severity",
+          "confidence",
+          "evidence",
+          "reason",
+          "remediation",
+          "verification_test",
+          "legal_references"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "skill": {
+            "type": "string",
+            "enum": [
+              "lgpd-audit",
+              "data-minimization",
+              "consent-management",
+              "sensitive-data",
+              "privacy-logging",
+              "cookie-compliance",
+              "data-subject-rights",
+              "data-retention",
+              "third-party-privacy",
+              "incident-readiness",
+              "privacy-by-design"
+            ]
+          },
+          "control": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "UNKNOWN",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "location",
+                "kind",
+                "observation"
+              ],
+              "properties": {
+                "location": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "static",
+                    "runtime",
+                    "document",
+                    "missing"
+                  ]
+                },
+                "observation": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "remediation": {
+            "type": "string"
+          },
+          "verification_test": {
+            "type": "string"
+          },
+          "legal_references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
