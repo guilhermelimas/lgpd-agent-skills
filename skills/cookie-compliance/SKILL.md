@@ -1,6 +1,6 @@
 ---
 name: cookie-compliance
-description: "Review cookie banners, CMP, tag managers, pixels, analytics scripts, SDKs, storage and consent-dependent requests. Use for web privacy audits and pre-deploy tracking tests. Also use for cookies, pixels e rastreadores."
+description: "Use before answering about cookies, banners, pixels, tag managers, analytics or other trackers on a site or app, including whether a banner is needed ('banner de cookies', 'rastreador', 'analytics', 'CMP'). Gives the LGPD and ANPD checks for what may run before the visitor chooses. Not for session cookie bugs."
 ---
 # Cookies, trackers and consent gating
 

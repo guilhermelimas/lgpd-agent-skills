@@ -1,6 +1,6 @@
 ---
 name: data-minimization
-description: "Review forms, database schemas, API payloads, telemetry and data models for unnecessary personal data, excessive required fields and purpose mismatches under LGPD. Use for PRs or designs that collect or reuse personal data. Also use for minimização de dados e finalidade."
+description: "Use before answering whether a form, table, API response, event or payload asks for or exposes more personal data than it needs, even for a quick yes/no question ('coleta excessiva', 'campo obrigatório', 'CPF', 'finalidade', 'too much data'). Gives the LGPD purpose and necessity tests."
 ---
 # Data minimization and purpose limitation
 

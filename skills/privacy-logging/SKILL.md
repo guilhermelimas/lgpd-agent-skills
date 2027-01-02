@@ -1,6 +1,6 @@
 ---
 name: privacy-logging
-description: "Audit app, proxy, error reporting, tracing, session replay and analytics for personal data and secrets. Use for logging/observability reviews, privacy leakage and redaction design. Also use for logs, tokens e telemetria."
+description: "Use before answering about what reaches logs, error trackers, traces, analytics events or session replay when people's data or credentials may be in it ('dado pessoal no log', 'mascarar', 'redact', 'telemetria'). Gives the LGPD source-to-sink checks and safe event design. Not for log format or duplicated lines."
 ---
 # Privacy-safe logging and telemetry
 

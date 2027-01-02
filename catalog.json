@@ -1,6 +1,6 @@
 {
   "name": "LGPD Agent Skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "Apache-2.0",
   "language": "en",
   "jurisdiction": "BR",
@@ -9,7 +9,7 @@
       "name": "lgpd-audit",
       "title_en": "LGPD privacy engineering audit and deployment gate",
       "title_pt": "Auditoria de privacidade LGPD e controle pré-deploy",
-      "description": "Audit a repository, PR or deployment for LGPD privacy engineering risks; use for privacy review, data protection audit, evidence-based pre-deploy checks, or when asked for an LGPD checklist.",
+      "description": "Use before reviewing a repository, pull request or deploy for LGPD or privacy, and before saying whether it can ship or is compliant ('auditoria LGPD', 'revisar PR com foco em privacidade', 'podemos publicar?', 'checklist'). Gives the evidence rules, status criteria and release gate. Not for reviews where no personal data is involved.",
       "path": "skills/lgpd-audit/SKILL.md",
       "legal_mapping": "LGPD arts. 6, 7, 11, 18, 37, 46–50"
     },
@@ -17,7 +17,7 @@
       "name": "data-minimization",
       "title_en": "Data minimization and purpose limitation",
       "title_pt": "Minimização de dados e finalidade",
-      "description": "Review forms, database schemas, API payloads, telemetry and data models for unnecessary personal data, excessive required fields and purpose mismatches under LGPD. Use for PRs or designs that collect or reuse personal data.",
+      "description": "Use before answering whether a form, table, API response, event or payload asks for or exposes more personal data than it needs, even for a quick yes/no question ('coleta excessiva', 'campo obrigatório', 'CPF', 'finalidade', 'too much data'). Gives the LGPD purpose and necessity tests.",
       "path": "skills/data-minimization/SKILL.md",
       "legal_mapping": "LGPD arts. 6 I–III, 7, 10, 11, 14"
     },
@@ -25,7 +25,7 @@
       "name": "consent-management",
       "title_en": "Consent UX and evidence",
       "title_pt": "Consentimento, prova e revogação",
-      "description": "Inspect LGPD consent flows, evidence, consent receipts, opt-in defaults, granular purposes, versioning, withdrawal and propagation. Use when implementing or auditing consent, preferences, forms or CMP integration.",
+      "description": "Use before answering about consent, opt-in, opt-out, marketing preferences or withdrawal, including whether consent is needed at all ('precisa de consentimento?', 'aceite', 'descadastro', 'revogação'). Gives the LGPD tests for a valid choice, proof, withdrawal and propagation. For cookies use cookie-compliance.",
       "path": "skills/consent-management/SKILL.md",
       "legal_mapping": "LGPD arts. 5 XII, 7, 8, 9, 11, 14, 18"
     },
@@ -33,7 +33,7 @@
       "name": "sensitive-data",
       "title_en": "Sensitive personal data and access safeguards",
       "title_pt": "Dados pessoais sensíveis e segurança",
-      "description": "Audit handling of sensitive data under LGPD including health, biometrics, genetics, racial/ethnic origin, religion, political opinion, union or religious/philosophical/political organization membership and sexual life. Review high-risk access and leakage.",
+      "description": "Use before answering about health, biometric, genetic, racial, religious, political, union or sex life data, or which fields count as sensitive under LGPD ('dado sensível', 'art. 11', 'saúde', 'biometria'). Gives the classification, access and exposure checks.",
       "path": "skills/sensitive-data/SKILL.md",
       "legal_mapping": "LGPD arts. 5 II, 11–13, 46–49"
     },
@@ -41,7 +41,7 @@
       "name": "privacy-logging",
       "title_en": "Privacy-safe logging and telemetry",
       "title_pt": "Logs, tokens e telemetria",
-      "description": "Audit app, proxy, error reporting, tracing, session replay and analytics for personal data and secrets. Use for logging/observability reviews, privacy leakage and redaction design.",
+      "description": "Use before answering about what reaches logs, error trackers, traces, analytics events or session replay when people's data or credentials may be in it ('dado pessoal no log', 'mascarar', 'redact', 'telemetria'). Gives the LGPD source-to-sink checks and safe event design. Not for log format or duplicated lines.",
       "path": "skills/privacy-logging/SKILL.md",
       "legal_mapping": "LGPD arts. 6 III, VII–VIII, 46–49"
     },
@@ -49,7 +49,7 @@
       "name": "cookie-compliance",
       "title_en": "Cookies, trackers and consent gating",
       "title_pt": "Cookies, pixels e rastreadores",
-      "description": "Review cookie banners, CMP, tag managers, pixels, analytics scripts, SDKs, storage and consent-dependent requests. Use for web privacy audits and pre-deploy tracking tests.",
+      "description": "Use before answering about cookies, banners, pixels, tag managers, analytics or other trackers on a site or app, including whether a banner is needed ('banner de cookies', 'rastreador', 'analytics', 'CMP'). Gives the LGPD and ANPD checks for what may run before the visitor chooses. Not for session cookie bugs.",
       "path": "skills/cookie-compliance/SKILL.md",
       "legal_mapping": "LGPD arts. 6, 7, 8, 9, 18; ANPD cookie guidance"
     },
@@ -57,7 +57,7 @@
       "name": "data-subject-rights",
       "title_en": "Data subject rights request workflows",
       "title_pt": "Direitos dos titulares e solicitações",
-      "description": "Audit LGPD data subject request workflows including confirmation/access, correction, anonymization/blocking/deletion where applicable, portability, sharing information, withdrawal and review of automated decisions. Use for request handling APIs or DSAR operations.",
+      "description": "Use before answering about requests from people about their own data: access, copy, correction, erasure, portability or review of an automated decision ('direitos do titular', 'pedido de exclusão', 'canal de atendimento', 'DSAR'). Gives the LGPD deadlines, identity and completion checks for the channel, endpoint or worker.",
       "path": "skills/data-subject-rights/SKILL.md",
       "legal_mapping": "LGPD arts. 18–20, 16"
     },
@@ -65,7 +65,7 @@
       "name": "data-retention",
       "title_en": "Data lifecycle, deletion and backups",
       "title_pt": "Retenção, descarte e backups",
-      "description": "Audit LGPD retention schedules, deletion and anonymization tasks, replicas, caches, search indexes, backups and processors. Use for storage lifecycle, deletion workflows and cleanup jobs.",
+      "description": "Use before answering how long personal data may be kept, or whether purge jobs, deletion, backups, replicas or indexes really remove it ('retenção', 'descarte', 'expurgo', 'prazo de guarda', 'backup'). Gives the LGPD retention and deletion checks. Not for query speed or disk space.",
       "path": "skills/data-retention/SKILL.md",
       "legal_mapping": "LGPD arts. 6 I–III, 15–16, 18, 37, 46"
     },
@@ -73,7 +73,7 @@
       "name": "third-party-privacy",
       "title_en": "Vendors, SaaS and LLM data flows",
       "title_pt": "Fornecedores, SaaS e LLMs",
-      "description": "Audit personal data sharing through APIs, SDKs, webhooks, processors, subprocessors, cloud and LLM prompts, tools, embeddings or agent traces. Use for vendor inventory, international transfer and AI privacy architecture.",
+      "description": "Use before answering about data sent to an outside service: API, SDK, SaaS, webhook, cloud or LLM, including whether a contract is needed ('fornecedor', 'operador', 'DPA', 'transferência internacional', 'enviar para uma IA'). Gives the LGPD checks for payload, vendor role, contract and transfer.",
       "path": "skills/third-party-privacy/SKILL.md",
       "legal_mapping": "LGPD arts. 6, 7, 9, 11, 33–39, 46; ANPD Resolution 19/2024"
     },
@@ -81,7 +81,7 @@
       "name": "incident-readiness",
       "title_en": "Incident response and notification readiness",
       "title_pt": "Incidentes e resposta à ANPD",
-      "description": "Assess LGPD incident response readiness, detection/escalation, evidence, controller/operator roles and risk-based notification timing. Use for tabletop exercises, runbooks and security/privacy release gates.",
+      "description": "Use before answering about a data leak, security alert or incident runbook, and whether or when to notify ANPD or the people affected ('vazamento', 'incidente', 'notificar a ANPD', 'prazo de comunicação'). Gives the criteria and deadlines of ANPD Resolution 15/2024. Not for outages or slowness.",
       "path": "skills/incident-readiness/SKILL.md",
       "legal_mapping": "LGPD arts. 46, 48; ANPD Resolutions 15/2024 and 2/2022"
     },
@@ -89,7 +89,7 @@
       "name": "privacy-by-design",
       "title_en": "Privacy engineering during development",
       "title_pt": "Privacidade desde a concepção",
-      "description": "Guide developers and coding agents when designing or changing features handling personal data, reviewing PRs, threat modeling, or adding integrations. Prevent LGPD privacy risks by design and default.",
+      "description": "Use before answering about the design of a new feature that will handle user data: proposal, spec, RFC or architecture, including whether consent or an impact report is needed ('antes de eu codar', 'revisar a proposta', 'RIPD'). Gives the LGPD design questions on purpose, defaults, access, retention and vendors.",
       "path": "skills/privacy-by-design/SKILL.md",
       "legal_mapping": "LGPD arts. 6, 7, 11, 14, 18, 37–38, 46–50"
     }

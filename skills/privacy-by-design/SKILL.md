@@ -1,6 +1,6 @@
 ---
 name: privacy-by-design
-description: "Guide developers and coding agents when designing or changing features handling personal data, reviewing PRs, threat modeling, or adding integrations. Prevent LGPD privacy risks by design and default. Also use for privacidade desde a concepção."
+description: "Use before answering about the design of a new feature that will handle user data: proposal, spec, RFC or architecture, including whether consent or an impact report is needed ('antes de eu codar', 'revisar a proposta', 'RIPD'). Gives the LGPD design questions on purpose, defaults, access, retention and vendors."
 ---
 # Privacy engineering during development
 

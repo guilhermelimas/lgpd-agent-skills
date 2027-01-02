@@ -1,6 +1,6 @@
 ---
 name: data-retention
-description: "Audit LGPD retention schedules, deletion and anonymization tasks, replicas, caches, search indexes, backups and processors. Use for storage lifecycle, deletion workflows and cleanup jobs. Also use for retenção, descarte e backups."
+description: "Use before answering how long personal data may be kept, or whether purge jobs, deletion, backups, replicas or indexes really remove it ('retenção', 'descarte', 'expurgo', 'prazo de guarda', 'backup'). Gives the LGPD retention and deletion checks. Not for query speed or disk space."
 ---
 # Data lifecycle, deletion and backups
 

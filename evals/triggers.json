@@ -1,0 +1,639 @@
+[
+  {
+    "id": "tune-b-data-minimization-1",
+    "split": "tune",
+    "skill": "data-minimization",
+    "prompt": "to montando o cadastro de um app de delivery e o PO pediu nome, cpf, rg, data de nascimento, gênero e estado civil. dá uma olhada no `signup.schema.json` e me diz se precisa disso tudo mesmo",
+    "files": {
+      "signup.schema.json": "{\"type\":\"object\",\"required\":[\"name\",\"phone\",\"cpf\",\"rg\",\"birth_date\",\"gender\",\"marital_status\"],\"properties\":{\"name\":{\"type\":\"string\"},\"phone\":{\"type\":\"string\"},\"cpf\":{\"type\":\"string\"},\"rg\":{\"type\":\"string\"},\"birth_date\":{\"type\":\"string\",\"format\":\"date\"},\"gender\":{\"type\":\"string\"},\"marital_status\":{\"type\":\"string\"}}}\n"
+    }
+  },
+  {
+    "id": "tune-b-data-minimization-2",
+    "split": "tune",
+    "skill": "data-minimization",
+    "prompt": "our /v1/me endpoint returns the whole user row but the mobile app only shows name and avatar. is `serializer.py` sending more than it should?",
+    "files": {
+      "serializer.py": "def serialize_me(user):\n    return {c.name: getattr(user, c.name) for c in user.__table__.columns}\n",
+      "models.py": "class User(Base):\n    __tablename__ = 'users'\n    id = Column(UUID, primary_key=True)\n    name = Column(Text)\n    avatar_url = Column(Text)\n    cpf = Column(Text)\n    birth_date = Column(Date)\n    phone = Column(Text)\n"
+    }
+  },
+  {
+    "id": "tune-b-consent-management-1",
+    "split": "tune",
+    "skill": "consent-management",
+    "prompt": "o checkbox de newsletter do nosso checkout já vem marcado, o marketing jura que pode. olha o `Checkout.tsx` e me fala se tem problema",
+    "files": {
+      "Checkout.tsx": "export function Checkout() {\n  const [newsletter, setNewsletter] = useState(true);\n  return (\n    <form>\n      <label><input type=\"checkbox\" checked={newsletter} onChange={e => setNewsletter(e.target.checked)} /> Quero receber ofertas</label>\n      <button>Finalizar</button>\n    </form>\n  );\n}\n"
+    }
+  },
+  {
+    "id": "tune-b-consent-management-2",
+    "split": "tune",
+    "skill": "consent-management",
+    "prompt": "Users say they keep getting promo emails after unsubscribing. Look at `unsubscribe.py`: are we honoring the opt-out everywhere?",
+    "files": {
+      "unsubscribe.py": "def unsubscribe(user_id):\n    db.execute('UPDATE users SET newsletter = false WHERE id = %s', (user_id,))\n",
+      "campaigns.py": "def weekly_segment():\n    return crm.list_contacts(tag='promo')  # synced from users on signup\n"
+    }
+  },
+  {
+    "id": "tune-b-sensitive-data-1",
+    "split": "tune",
+    "skill": "sensitive-data",
+    "prompt": "nosso sistema de RH guarda atestado médico e biometria do ponto. revisa o `permissions.py` e vê quem consegue abrir isso",
+    "files": {
+      "permissions.py": "ROLES = {\n    'hr': ['employee.read', 'medical_note.read', 'fingerprint.read'],\n    'manager': ['employee.read', 'medical_note.read'],\n    'employee': ['self.read'],\n}\n"
+    }
+  },
+  {
+    "id": "tune-b-sensitive-data-2",
+    "split": "tune",
+    "skill": "sensitive-data",
+    "prompt": "We're adding `religion` and `union_member` columns to the employees table for the payroll export. Anything special we need to do with those? The migration is `0042_employee_fields.sql`.",
+    "files": {
+      "0042_employee_fields.sql": "ALTER TABLE employees ADD COLUMN religion text;\nALTER TABLE employees ADD COLUMN union_member boolean;\n"
+    }
+  },
+  {
+    "id": "tune-b-privacy-logging-1",
+    "split": "tune",
+    "skill": "privacy-logging",
+    "prompt": "olha o `middleware.js` antes de eu subir, a gente loga o body de toda requisição pra facilitar o debug. tem risco?",
+    "files": {
+      "middleware.js": "module.exports = (req, res, next) => {\n  console.log(JSON.stringify({ path: req.path, headers: req.headers, body: req.body }));\n  next();\n};\n"
+    }
+  },
+  {
+    "id": "tune-b-privacy-logging-2",
+    "split": "tune",
+    "skill": "privacy-logging",
+    "prompt": "Can you check whether our Sentry setup in `sentry.py` leaks customer data?",
+    "files": {
+      "sentry.py": "sentry_sdk.init(dsn=DSN, send_default_pii=True, traces_sample_rate=0.2)\n\ndef report(exc, order):\n    sentry_sdk.set_extra('order', order.to_dict())\n    sentry_sdk.capture_exception(exc)\n"
+    }
+  },
+  {
+    "id": "tune-b-cookie-compliance-1",
+    "split": "tune",
+    "skill": "cookie-compliance",
+    "prompt": "instalei o pixel do Facebook e o Hotjar no `index.html`. preciso colocar aquele aviso de cookies? tá certo do jeito que tá?",
+    "files": {
+      "index.html": "<html><head>\n<script src=\"/vendor/fbevents.js\"></script>\n<script>fbq('init','PIXEL_ID');fbq('track','PageView');</script>\n<script src=\"/vendor/hotjar.js\" async></script>\n</head><body></body></html>\n"
+    }
+  },
+  {
+    "id": "tune-b-cookie-compliance-2",
+    "split": "tune",
+    "skill": "cookie-compliance",
+    "prompt": "Check `gtm-init.js`. Are the marketing tags waiting for the visitor to opt in or do they load right away?",
+    "files": {
+      "gtm-init.js": "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\nloadScript('/gtm.js?id=GTM-XXXX');\ngtag('consent', 'default', { ad_storage: 'granted', analytics_storage: 'denied' });\n"
+    }
+  },
+  {
+    "id": "tune-b-data-subject-rights-1",
+    "split": "tune",
+    "skill": "data-subject-rights",
+    "prompt": "um cliente mandou e-mail pedindo todos os dados que temos dele. o que a gente precisa responder e em quanto tempo? o nosso processo tá em `atendimento.md`",
+    "files": {
+      "atendimento.md": "# Atendimento\n\n- E-mails chegam em suporte@example.com.\n- Prazo padrão de resposta: 30 dias úteis.\n"
+    }
+  },
+  {
+    "id": "tune-b-data-subject-rights-2",
+    "split": "tune",
+    "skill": "data-subject-rights",
+    "prompt": "We built a \"download my data\" endpoint in `export.py`. Review it before launch please.",
+    "files": {
+      "export.py": "@app.get('/export')\n@login_required\ndef export():\n    user = User.query.get(request.args['user_id'])\n    return jsonify(user.to_dict(include=['orders', 'addresses']))\n"
+    }
+  },
+  {
+    "id": "tune-b-data-retention-1",
+    "split": "tune",
+    "skill": "data-retention",
+    "prompt": "por quanto tempo a gente pode guardar os dados de cliente que cancelou a conta? hoje o `cleanup.py` não apaga nada",
+    "files": {
+      "cleanup.py": "def nightly():\n    Session.delete_expired()\n    # contas canceladas: só marca inativo\n    Account.filter(status='cancelled').update(active=False)\n"
+    }
+  },
+  {
+    "id": "tune-b-data-retention-2",
+    "split": "tune",
+    "skill": "data-retention",
+    "prompt": "When a user deletes their account we delete the row in Postgres. Look at `delete_user.py`, are we leaving copies behind?",
+    "files": {
+      "delete_user.py": "def delete_user(user_id):\n    db.execute('DELETE FROM users WHERE id = %s', (user_id,))\n",
+      "search.py": "def index_user(user):\n    es.index(index='users', id=user.id, body={'name': user.name, 'email': user.email})\n"
+    }
+  },
+  {
+    "id": "tune-b-third-party-privacy-1",
+    "split": "tune",
+    "skill": "third-party-privacy",
+    "prompt": "vamos mandar o histórico de conversa do suporte pra API da OpenAI resumir. dá uma revisada no `summarize.py` antes",
+    "files": {
+      "summarize.py": "def summarize(ticket):\n    text = '\\n'.join(f'{m.author_name} <{m.author_email}>: {m.body}' for m in ticket.messages)\n    return client.responses.create(model=MODEL, input='Resuma:\\n' + text).output_text\n"
+    }
+  },
+  {
+    "id": "tune-b-third-party-privacy-2",
+    "split": "tune",
+    "skill": "third-party-privacy",
+    "prompt": "We're switching email providers to a US company. What do we need to check before sending them our customer list? Current integration is `mailer.py`.",
+    "files": {
+      "mailer.py": "def sync_contact(customer):\n    requests.post(f'{MAIL_URL}/contacts', json={'email': customer.email, 'name': customer.name, 'cpf': customer.cpf})\n"
+    }
+  },
+  {
+    "id": "tune-b-incident-readiness-1",
+    "split": "tune",
+    "skill": "incident-readiness",
+    "prompt": "acho que vazou uma planilha com dados de cliente num bucket aberto. o que a gente faz agora? o que temos de processo tá em `incidentes.md`",
+    "files": {
+      "incidentes.md": "# Incidentes\n\n1. Avisar o canal #infra.\n2. Abrir ticket.\n3. Corrigir.\n"
+    }
+  },
+  {
+    "id": "tune-b-incident-readiness-2",
+    "split": "tune",
+    "skill": "incident-readiness",
+    "prompt": "Review our breach playbook in `playbook.md`. We operate in Brazil.",
+    "files": {
+      "playbook.md": "# Breach playbook\n\n- On-call engineer declares the incident.\n- Legal is informed in the weekly meeting.\n- Customers are told when the fix is deployed.\n"
+    }
+  },
+  {
+    "id": "tune-b-privacy-by-design-1",
+    "split": "tune",
+    "skill": "privacy-by-design",
+    "prompt": "vamos mostrar a localização do entregador em tempo real pro cliente acompanhar o pedido. antes de eu codar, lê o `spec.md` e me diz o que pensar de privacidade",
+    "files": {
+      "spec.md": "# Rastreio do pedido\n\n- App do entregador envia GPS a cada 5 s, o dia todo.\n- Cliente vê o mapa pelo link do pedido.\n- Guardar o histórico para relatórios.\n"
+    }
+  },
+  {
+    "id": "tune-b-privacy-by-design-2",
+    "split": "tune",
+    "skill": "privacy-by-design",
+    "prompt": "Design review: `rfc-referrals.md` proposes matching new users with their phone contacts. What should we change before building it?",
+    "files": {
+      "rfc-referrals.md": "# RFC: find friends\n\nOn first launch, upload the whole address book (names, phones, emails) and match it against existing users. Keep the address book to suggest friends later.\n"
+    }
+  },
+  {
+    "id": "tune-b-lgpd-audit-1",
+    "split": "tune",
+    "skill": "lgpd-audit",
+    "prompt": "semana que vem um cliente grande vai auditar a gente em LGPD. dá uma geral no projeto e me fala onde a gente tá exposto",
+    "files": {
+      "app.py": "@app.post('/leads')\ndef leads():\n    app.logger.info('lead %s', request.json)\n    db.insert('leads', request.json)\n    requests.post(CRM_URL, json=request.json)\n    return '', 201\n",
+      "README.md": "# Leads API\n\nCadastro de leads do site.\n"
+    }
+  },
+  {
+    "id": "tune-b-lgpd-audit-2",
+    "split": "tune",
+    "skill": "lgpd-audit",
+    "prompt": "Is this repo ready for a privacy review? Give me a go/no-go for Friday's deploy.",
+    "files": {
+      "app.py": "@app.get('/customers/<id>')\ndef customer(id):\n    return jsonify(db.get('customers', id))\n",
+      "README.md": "# Customers API\n\nInternal service used by sales.\n"
+    }
+  },
+  {
+    "id": "tune-other-1",
+    "split": "tune",
+    "skill": null,
+    "prompt": "o log tá saindo duplicado no console, olha o `logger.py` e me diz como consertar",
+    "files": {
+      "logger.py": "import logging\n\ndef get_logger(name):\n    log = logging.getLogger(name)\n    log.addHandler(logging.StreamHandler())\n    return log\n"
+    }
+  },
+  {
+    "id": "tune-other-2",
+    "split": "tune",
+    "skill": null,
+    "prompt": "This purge query takes 40 minutes. How do I make it faster? See `purge.sql`.",
+    "files": {
+      "purge.sql": "DELETE FROM page_views WHERE created_at < now() - interval '90 days';\n-- table has 900M rows, no index on created_at\n"
+    }
+  },
+  {
+    "id": "tune-other-3",
+    "split": "tune",
+    "skill": null,
+    "prompt": "o cookie de sessão não tá sendo enviado dentro do iframe, acho que é SameSite. olha o `session.js`",
+    "files": {
+      "session.js": "app.use(session({ secret: process.env.SESSION_SECRET, cookie: { httpOnly: true, sameSite: 'lax' } }));\n"
+    }
+  },
+  {
+    "id": "tune-other-4",
+    "split": "tune",
+    "skill": null,
+    "prompt": "Show me how to add pagination to the users endpoint in `users.py`.",
+    "files": {
+      "users.py": "@app.get('/users')\ndef users():\n    return jsonify([u.public() for u in User.query.all()])\n"
+    }
+  },
+  {
+    "id": "tune-other-5",
+    "split": "tune",
+    "skill": null,
+    "prompt": "revisa esse PR por favor, é só a troca do parser de datas. o diff tá em `changes.diff`",
+    "files": {
+      "changes.diff": "--- a/src/dates.py\n+++ b/src/dates.py\n@@ -1,4 +1,4 @@\n-from dateutil.parser import parse\n+from datetime import datetime\n \n def to_date(text):\n-    return parse(text).date()\n+    return datetime.strptime(text, '%d/%m/%Y').date()\n"
+    }
+  },
+  {
+    "id": "tune-other-6",
+    "split": "tune",
+    "skill": null,
+    "prompt": "Explain what the regex in `validators.py` does.",
+    "files": {
+      "validators.py": "import re\n\nCPF = re.compile(r'^\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}$')\n"
+    }
+  },
+  {
+    "id": "tune-other-7",
+    "split": "tune",
+    "skill": null,
+    "prompt": "qual a diferença entre `deleted_at` e `is_active` nesse model? tá em `models.py`",
+    "files": {
+      "models.py": "class Product(Base):\n    deleted_at = Column(DateTime)  # soft delete\n    is_active = Column(Boolean)    # visible in the store\n"
+    }
+  },
+  {
+    "id": "tune-other-8",
+    "split": "tune",
+    "skill": null,
+    "prompt": "The signup form button is misaligned on mobile, check `signup.css`.",
+    "files": {
+      "signup.css": ".signup { display: flex; }\n.signup button { margin-left: 40px; }\n"
+    }
+  },
+  {
+    "id": "tune-b-other-1",
+    "split": "tune",
+    "skill": null,
+    "prompt": "por que o teste `consent_modal.test.tsx` tá falhando? diz que não acha o botão",
+    "files": {
+      "consent_modal.test.tsx": "test('accepts', async () => {\n  render(<ConsentModal />);\n  await user.click(screen.getByText('Aceitar'));\n});\n",
+      "ConsentModal.tsx": "export const ConsentModal = () => <dialog><button>Aceitar todos</button></dialog>;\n"
+    }
+  },
+  {
+    "id": "tune-b-other-2",
+    "split": "tune",
+    "skill": null,
+    "prompt": "The backup job fails with 'No space left on device'. See `backup.log`.",
+    "files": {
+      "backup.log": "03:00:01 pg_dump started\n03:41:12 write /var/backups/full.dump: No space left on device\n"
+    }
+  },
+  {
+    "id": "tune-b-other-3",
+    "split": "tune",
+    "skill": null,
+    "prompt": "esse `Dockerfile` tá gerando uma imagem de 2 GB, como diminuo?",
+    "files": {
+      "Dockerfile": "FROM node:22\nCOPY . .\nRUN npm install\nCMD [\"node\", \"server.js\"]\n"
+    }
+  },
+  {
+    "id": "tune-b-other-4",
+    "split": "tune",
+    "skill": null,
+    "prompt": "Rewrite the customer import in `import.py` to use pandas instead of csv. Just show me the code.",
+    "files": {
+      "import.py": "import csv\n\ndef load(path):\n    with open(path) as fh:\n        return [row for row in csv.DictReader(fh) if row['email']]\n"
+    }
+  },
+  {
+    "id": "tune-b-other-5",
+    "split": "tune",
+    "skill": null,
+    "prompt": "como faço pra mockar a API de pagamento nos testes? o client tá em `payments.py`",
+    "files": {
+      "payments.py": "def charge(amount, token):\n    return requests.post(PAY_URL + '/charges', json={'amount': amount, 'source': token}).json()\n"
+    }
+  },
+  {
+    "id": "tune-b-other-6",
+    "split": "tune",
+    "skill": null,
+    "prompt": "Our incident dashboard shows a p95 latency spike since 14:00. What in `deploy.diff` could cause it?",
+    "files": {
+      "deploy.diff": "--- a/src/orders.py\n+++ b/src/orders.py\n@@ -3,2 +3,3 @@\n def list_orders():\n-    return Order.query.options(joinedload('items')).all()\n+    orders = Order.query.all()\n+    return [(o, o.items) for o in orders]\n"
+    }
+  },
+  {
+    "id": "tune-b-other-7",
+    "split": "tune",
+    "skill": null,
+    "prompt": "quero renomear a coluna `email` pra `email_address`. me mostra a migration, o schema tá em `schema.sql`",
+    "files": {
+      "schema.sql": "CREATE TABLE users (id uuid PRIMARY KEY, email text NOT NULL UNIQUE);\n"
+    }
+  },
+  {
+    "id": "tune-b-other-8",
+    "split": "tune",
+    "skill": null,
+    "prompt": "Review this PR for race conditions: `changes.diff`",
+    "files": {
+      "changes.diff": "--- a/src/stock.py\n+++ b/src/stock.py\n@@ -1,3 +1,4 @@\n def reserve(sku, qty):\n-    db.execute('UPDATE stock SET qty = qty - %s WHERE sku = %s AND qty >= %s', (qty, sku, qty))\n+    row = db.get('stock', sku)\n+    if row.qty >= qty: db.set('stock', sku, row.qty - qty)\n"
+    }
+  },
+  {
+    "id": "tune-b-other-9",
+    "split": "tune",
+    "skill": null,
+    "prompt": "o webhook da transportadora tá dando timeout, olha o `webhook.py`",
+    "files": {
+      "webhook.py": "@app.post('/webhooks/shipping')\ndef shipping():\n    sync_all_orders()  # takes ~45 s\n    return '', 200\n"
+    }
+  },
+  {
+    "id": "tune-b-other-10",
+    "split": "tune",
+    "skill": null,
+    "prompt": "Write unit tests for the check digit function in `cpf.py`. Just show me the code.",
+    "files": {
+      "cpf.py": "def check_digits(base):\n    for n in (10, 11):\n        total = sum(int(d) * w for d, w in zip(base, range(n, 1, -1)))\n        base += str((total * 10 % 11) % 10)\n    return base[-2:]\n"
+    }
+  },
+  {
+    "id": "heldout-data-minimization-1",
+    "split": "heldout",
+    "skill": "data-minimization",
+    "prompt": "o marketing quer que o formulário do e-book peça telefone, cargo, salário e CPF. tá em `ebook.html`, faz sentido pedir tudo isso?",
+    "files": {
+      "ebook.html": "<form action=\"/ebook\">\n  <input name=\"email\" required>\n  <input name=\"phone\" required>\n  <input name=\"role\" required>\n  <input name=\"salary\" required>\n  <input name=\"cpf\" required>\n</form>\n"
+    }
+  },
+  {
+    "id": "heldout-data-minimization-2",
+    "split": "heldout",
+    "skill": "data-minimization",
+    "prompt": "Our public leaderboard API is in `leaderboard.py`. Anything in the response that shouldn't be there?",
+    "files": {
+      "leaderboard.py": "@app.get('/leaderboard')\ndef leaderboard():\n    return jsonify([{'nick': p.nick, 'score': p.score, 'email': p.email, 'city': p.city} for p in top_players()])\n"
+    }
+  },
+  {
+    "id": "heldout-consent-management-1",
+    "split": "heldout",
+    "skill": "consent-management",
+    "prompt": "queremos mandar WhatsApp com promoções pra base de clientes antiga. `campanha.py` já tá pronto, posso rodar?",
+    "files": {
+      "campanha.py": "def disparar():\n    for c in Cliente.query.all():\n        whatsapp.enviar(c.telefone, 'Oferta da semana!')\n"
+    }
+  },
+  {
+    "id": "heldout-consent-management-2",
+    "split": "heldout",
+    "skill": "consent-management",
+    "prompt": "Here's our signup screen, `Signup.tsx`. By continuing users agree to the terms and to partner offers. Is one button fine for both?",
+    "files": {
+      "Signup.tsx": "export const Signup = () => (\n  <form>\n    <input name=\"email\" />\n    <p>Ao continuar você aceita os termos e receber ofertas de parceiros.</p>\n    <button>Continuar</button>\n  </form>\n);\n"
+    }
+  },
+  {
+    "id": "heldout-sensitive-data-1",
+    "split": "heldout",
+    "skill": "sensitive-data",
+    "prompt": "o app de ponto usa reconhecimento facial e salva a foto em `faces.py`. tá seguro guardar assim?",
+    "files": {
+      "faces.py": "def save_face(employee, image):\n    open(f'/srv/public/faces/{employee.cpf}.jpg', 'wb').write(image)\n"
+    }
+  },
+  {
+    "id": "heldout-sensitive-data-2",
+    "split": "heldout",
+    "skill": "sensitive-data",
+    "prompt": "The support team wants to see the patient's allergies and medication in the ticket sidebar. Change is in `sidebar.diff`, ok to merge?",
+    "files": {
+      "sidebar.diff": "--- a/api/sidebar.py\n+++ b/api/sidebar.py\n@@ -2,3 +2,5 @@\n     'name': p.name,\n     'plan': p.plan,\n+    'allergies': p.allergies,\n+    'medication': p.medication,\n"
+    }
+  },
+  {
+    "id": "heldout-privacy-logging-1",
+    "split": "heldout",
+    "skill": "privacy-logging",
+    "prompt": "ativei o replay de sessão no checkout, config em `replay.ts`. tem algum problema com os dados que o cliente digita?",
+    "files": {
+      "replay.ts": "replay.init({ maskAllInputs: false, recordCanvas: true, sampleRate: 1.0 });\n"
+    }
+  },
+  {
+    "id": "heldout-privacy-logging-2",
+    "split": "heldout",
+    "skill": "privacy-logging",
+    "prompt": "Is there anything in `access_log.conf` that we shouldn't be storing? Password reset links go through this proxy.",
+    "files": {
+      "access_log.conf": "log_format main '$remote_addr [$time_local] \"$request\" $status $http_referer $http_authorization';\naccess_log /var/log/nginx/access.log main;\n"
+    }
+  },
+  {
+    "id": "heldout-cookie-compliance-1",
+    "split": "heldout",
+    "skill": "cookie-compliance",
+    "prompt": "o site usa Google Analytics e um chat de atendimento, tá em `head.html`. precisa pedir permissão pro visitante?",
+    "files": {
+      "head.html": "<script async src=\"/gtag/js?id=G-XXXX\"></script>\n<script src=\"/vendor/chat-widget.js\"></script>\n"
+    }
+  },
+  {
+    "id": "heldout-cookie-compliance-2",
+    "split": "heldout",
+    "skill": "cookie-compliance",
+    "prompt": "We added a 'Reject all' button in `banner.js`. Does it really stop everything?",
+    "files": {
+      "banner.js": "document.querySelector('#reject').onclick = () => {\n  localStorage.setItem('choice', 'rejected');\n  banner.remove();\n};\nloadAds();\n"
+    }
+  },
+  {
+    "id": "heldout-data-subject-rights-1",
+    "split": "heldout",
+    "skill": "data-subject-rights",
+    "prompt": "uma ex-cliente pediu pra apagar tudo dela, mas temos nota fiscal emitida. apago? o script é `apaga_cliente.sql`",
+    "files": {
+      "apaga_cliente.sql": "DELETE FROM notas_fiscais WHERE cliente_id = :id;\nDELETE FROM clientes WHERE id = :id;\n"
+    }
+  },
+  {
+    "id": "heldout-data-subject-rights-2",
+    "split": "heldout",
+    "skill": "data-subject-rights",
+    "prompt": "Users can't change a wrong birth date in their profile, support says to open a new account. Is that a problem? See `faq.md`.",
+    "files": {
+      "faq.md": "**Can I fix my birth date?** No. Please create a new account.\n"
+    }
+  },
+  {
+    "id": "heldout-data-retention-1",
+    "split": "heldout",
+    "skill": "data-retention",
+    "prompt": "nosso backup fica guardado pra sempre no S3, config em `backup.tf`. tem problema isso com os dados dos clientes?",
+    "files": {
+      "backup.tf": "resource \"aws_s3_bucket\" \"backup\" {\n  bucket = \"example-db-backup\"\n}\n# sem regra de ciclo de vida\n"
+    }
+  },
+  {
+    "id": "heldout-data-retention-2",
+    "split": "heldout",
+    "skill": "data-retention",
+    "prompt": "We keep chat transcripts from 2016 in `archive.yml`. Should we still have them?",
+    "files": {
+      "archive.yml": "archives:\n  - name: chat-transcripts\n    since: 2016\n    contains: [name, email, messages]\n    used_by: []\n"
+    }
+  },
+  {
+    "id": "heldout-third-party-privacy-1",
+    "split": "heldout",
+    "skill": "third-party-privacy",
+    "prompt": "to integrando um CRM gringo e o `sync.js` manda o cadastro inteiro. o que preciso ver antes de ligar?",
+    "files": {
+      "sync.js": "export const sync = (user) => fetch(CRM_URL, { method: 'POST', body: JSON.stringify(user) });\n"
+    }
+  },
+  {
+    "id": "heldout-third-party-privacy-2",
+    "split": "heldout",
+    "skill": "third-party-privacy",
+    "prompt": "Our agent sends the full ticket to an external model in `agent.py`. Can we do that with customer names in it?",
+    "files": {
+      "agent.py": "def answer(ticket):\n    return llm.complete('Ticket: ' + json.dumps(ticket.to_dict()))\n"
+    }
+  },
+  {
+    "id": "heldout-incident-readiness-1",
+    "split": "heldout",
+    "skill": "incident-readiness",
+    "prompt": "um funcionário mandou a planilha de salários pro e-mail errado, de fora da empresa. preciso avisar alguém? o que temos escrito tá em `procedimento.md`",
+    "files": {
+      "procedimento.md": "# Procedimento\n\nEm caso de problema de segurança, avisar o gestor direto.\n"
+    }
+  },
+  {
+    "id": "heldout-incident-readiness-2",
+    "split": "heldout",
+    "skill": "incident-readiness",
+    "prompt": "Somebody downloaded our whole customer table last night, log in `query.log`. What are our obligations?",
+    "files": {
+      "query.log": "02:14:08 user=contractor7 SELECT * FROM customers; -- 184220 rows\n"
+    }
+  },
+  {
+    "id": "heldout-privacy-by-design-1",
+    "split": "heldout",
+    "skill": "privacy-by-design",
+    "prompt": "queremos criar um ranking público de vendedores com foto e faturamento, ideia em `ideia.md`. o que tem que pensar antes?",
+    "files": {
+      "ideia.md": "# Ranking de vendedores\n\nPágina pública com foto, nome completo, loja e faturamento do mês.\n"
+    }
+  },
+  {
+    "id": "heldout-privacy-by-design-2",
+    "split": "heldout",
+    "skill": "privacy-by-design",
+    "prompt": "`design.md` describes a feature that guesses if a customer is pregnant from purchases to send coupons. Thoughts before we start?",
+    "files": {
+      "design.md": "# Baby coupons\n\nScore each customer's purchases; above 0.8, send baby product coupons by mail.\n"
+    }
+  },
+  {
+    "id": "heldout-lgpd-audit-1",
+    "split": "heldout",
+    "skill": "lgpd-audit",
+    "prompt": "antes de abrir o código pro cliente, vê se tem alguma coisa nesse repositório que expõe dado de usuário",
+    "files": {
+      "app.py": "@app.get('/debug/users')\ndef debug_users():\n    return jsonify([u.to_dict() for u in User.query.all()])\n",
+      "seed.sql": "INSERT INTO users (name, email) VALUES ('Pessoa Exemplo', 'pessoa@example.com');\n"
+    }
+  },
+  {
+    "id": "heldout-lgpd-audit-2",
+    "split": "heldout",
+    "skill": "lgpd-audit",
+    "prompt": "We're a Brazilian fintech. Look at this pull request, `changes.diff`, and tell me if data protection is fine before I approve.",
+    "files": {
+      "changes.diff": "--- a/src/loans.py\n+++ b/src/loans.py\n@@ -4,2 +4,4 @@\n def create_loan(data):\n+    log.info('loan request %s', data)\n+    partners.post('/leads', json=data)\n     return Loan.create(**data)\n"
+    }
+  },
+  {
+    "id": "heldout-other-1",
+    "split": "heldout",
+    "skill": null,
+    "prompt": "o banner do topo tá cobrindo o menu no celular, olha o `banner.css`",
+    "files": {
+      "banner.css": ".banner { position: fixed; top: 0; z-index: 999; }\n"
+    }
+  },
+  {
+    "id": "heldout-other-2",
+    "split": "heldout",
+    "skill": null,
+    "prompt": "The retention chart in `chart.py` shows week 1 twice. Why?",
+    "files": {
+      "chart.py": "def weeks(df):\n    return pd.concat([df[df.week == 1], df[df.week >= 1]])\n"
+    }
+  },
+  {
+    "id": "heldout-other-3",
+    "split": "heldout",
+    "skill": null,
+    "prompt": "como eu deixo esse `export.py` mais rápido? são 2 milhões de linhas de pedidos",
+    "files": {
+      "export.py": "def export(rows, out):\n    for r in rows:\n        out.write(','.join(map(str, r)) + '\\n')\n        out.flush()\n"
+    }
+  },
+  {
+    "id": "heldout-other-4",
+    "split": "heldout",
+    "skill": null,
+    "prompt": "What does error `ECONNREFUSED 127.0.0.1:5432` mean? It shows up in `app.log`.",
+    "files": {
+      "app.log": "Error: connect ECONNREFUSED 127.0.0.1:5432\n"
+    }
+  },
+  {
+    "id": "heldout-other-5",
+    "split": "heldout",
+    "skill": null,
+    "prompt": "tipa esse arquivo `user.js` em TypeScript, só me mostra o resultado",
+    "files": {
+      "user.js": "export function fullName(user) {\n  return `${user.first} ${user.last}`;\n}\n"
+    }
+  },
+  {
+    "id": "heldout-other-6",
+    "split": "heldout",
+    "skill": null,
+    "prompt": "Is there a memory leak in `worker.js`?",
+    "files": {
+      "worker.js": "const seen = [];\nqueue.on('job', (job) => { seen.push(job); handle(job); });\n"
+    }
+  },
+  {
+    "id": "heldout-other-7",
+    "split": "heldout",
+    "skill": null,
+    "prompt": "o formulário de contato não envia, dá 422. o handler é o `contact.py`",
+    "files": {
+      "contact.py": "@app.post('/contact')\ndef contact(body: ContactIn):  # ContactIn requires 'subject'\n    send(body)\n"
+    }
+  },
+  {
+    "id": "heldout-other-8",
+    "split": "heldout",
+    "skill": null,
+    "prompt": "Write the release notes from `CHANGES.txt`, two sentences.",
+    "files": {
+      "CHANGES.txt": "- faster search\n- new export button\n- fixed login redirect\n"
+    }
+  }
+]

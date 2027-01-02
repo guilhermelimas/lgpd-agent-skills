@@ -1,6 +1,6 @@
 ---
 name: lgpd-audit
-description: "Audit a repository, PR or deployment for LGPD privacy engineering risks; use for privacy review, data protection audit, evidence-based pre-deploy checks, or when asked for an LGPD checklist. Also use for auditoria de privacidade lgpd e controle pré-deploy."
+description: "Use before reviewing a repository, pull request or deploy for LGPD or privacy, and before saying whether it can ship or is compliant ('auditoria LGPD', 'revisar PR com foco em privacidade', 'podemos publicar?', 'checklist'). Gives the evidence rules, status criteria and release gate. Not for reviews where no personal data is involved."
 ---
 # LGPD privacy engineering audit and deployment gate
 

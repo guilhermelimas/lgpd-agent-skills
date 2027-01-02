@@ -1,6 +1,6 @@
 ---
 name: third-party-privacy
-description: "Audit personal data sharing through APIs, SDKs, webhooks, processors, subprocessors, cloud and LLM prompts, tools, embeddings or agent traces. Use for vendor inventory, international transfer and AI privacy architecture. Also use for fornecedores, saas e llms."
+description: "Use before answering about data sent to an outside service: API, SDK, SaaS, webhook, cloud or LLM, including whether a contract is needed ('fornecedor', 'operador', 'DPA', 'transferência internacional', 'enviar para uma IA'). Gives the LGPD checks for payload, vendor role, contract and transfer."
 ---
 # Vendors, SaaS and LLM data flows
 

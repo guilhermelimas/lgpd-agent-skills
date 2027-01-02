@@ -1,6 +1,6 @@
 ---
 name: consent-management
-description: "Inspect LGPD consent flows, evidence, consent receipts, opt-in defaults, granular purposes, versioning, withdrawal and propagation. Use when implementing or auditing consent, preferences, forms or CMP integration. Also use for consentimento, prova e revogação."
+description: "Use before answering about consent, opt-in, opt-out, marketing preferences or withdrawal, including whether consent is needed at all ('precisa de consentimento?', 'aceite', 'descadastro', 'revogação'). Gives the LGPD tests for a valid choice, proof, withdrawal and propagation. For cookies use cookie-compliance."
 ---
 # Consent UX and evidence
 

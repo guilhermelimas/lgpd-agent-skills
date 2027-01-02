@@ -1,6 +1,6 @@
 ---
 name: data-subject-rights
-description: "Audit LGPD data subject request workflows including confirmation/access, correction, anonymization/blocking/deletion where applicable, portability, sharing information, withdrawal and review of automated decisions. Use for request handling APIs or DSAR operations. Also use for direitos dos titulares e solicitações."
+description: "Use before answering about requests from people about their own data: access, copy, correction, erasure, portability or review of an automated decision ('direitos do titular', 'pedido de exclusão', 'canal de atendimento', 'DSAR'). Gives the LGPD deadlines, identity and completion checks for the channel, endpoint or worker."
 ---
 # Data subject rights request workflows
 

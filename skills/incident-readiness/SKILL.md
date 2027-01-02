@@ -1,6 +1,6 @@
 ---
 name: incident-readiness
-description: "Assess LGPD incident response readiness, detection/escalation, evidence, controller/operator roles and risk-based notification timing. Use for tabletop exercises, runbooks and security/privacy release gates. Also use for incidentes e resposta à anpd."
+description: "Use before answering about a data leak, security alert or incident runbook, and whether or when to notify ANPD or the people affected ('vazamento', 'incidente', 'notificar a ANPD', 'prazo de comunicação'). Gives the criteria and deadlines of ANPD Resolution 15/2024. Not for outages or slowness."
 ---
 # Incident response and notification readiness
 

@@ -1,6 +1,6 @@
 ---
 name: sensitive-data
-description: "Audit handling of sensitive data under LGPD including health, biometrics, genetics, racial/ethnic origin, religion, political opinion, union or religious/philosophical/political organization membership and sexual life. Review high-risk access and leakage. Also use for dados pessoais sensíveis e segurança."
+description: "Use before answering about health, biometric, genetic, racial, religious, political, union or sex life data, or which fields count as sensitive under LGPD ('dado sensível', 'art. 11', 'saúde', 'biometria'). Gives the classification, access and exposure checks."
 ---
 # Sensitive personal data and access safeguards
 

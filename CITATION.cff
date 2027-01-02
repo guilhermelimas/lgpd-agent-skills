@@ -4,7 +4,7 @@ title: "LGPD Agent Skills"
 type: software
 authors:
   - name: "HOC Guard"
-version: 0.2.0
+version: 0.3.0
 license: Apache-2.0
 repository-code: "https://github.com/guilhermelimas/lgpd-agent-skills"
 keywords:

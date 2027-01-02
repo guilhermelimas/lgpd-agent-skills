@@ -1,7 +1,7 @@
 {
   "name": "lgpd",
   "displayName": "LGPD Agent Skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Evidence-based LGPD (Brazilian data protection law) privacy engineering reviews: audit, minimization, consent, logging, cookies, data subject rights, retention, vendors and LLMs, incidents.",
   "author": {
     "name": "HOC Guard",
