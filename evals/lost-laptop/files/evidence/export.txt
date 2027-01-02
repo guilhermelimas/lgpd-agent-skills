@@ -1,0 +1,4 @@
+file: /home/suporte/clientes.csv
+rows: 40212
+columns: name, email
+created: 5 dias antes de D0

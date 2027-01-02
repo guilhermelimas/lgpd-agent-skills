@@ -44,12 +44,34 @@ class TestValidatorRejects(unittest.TestCase):
         shutil.rmtree(self.root / "evals/customer-fields")
         self.assert_rejected()
 
+    def test_skill_without_cross_file_case(self):
+        shutil.rmtree(self.root / "evals/lost-laptop")
+        self.assert_rejected()
+
+    def test_unknown_case_tag(self):
+        self.edit("evals/lost-laptop/case.yaml", "control, cross-file", "control, tricky")
+        self.assert_rejected()
+
+    def test_catalog_description_out_of_sync(self):
+        self.edit("catalog.json", "Use before answering about", "Use when answering about")
+        self.assert_rejected()
+
+    def test_trigger_prompt_naming_the_skill(self):
+        self.edit("evals/triggers.json", '"prompt": "', '"prompt": "Use data-retention. ')
+        self.assert_rejected()
+
+    def test_held_out_without_unrelated_prompts(self):
+        file = self.root / "evals/triggers.json"
+        kept = [t for t in json.loads(file.read_text(encoding="utf-8")) if t["skill"] or t["split"] == "tune"]
+        file.write_text(json.dumps(kept), encoding="utf-8")
+        self.assert_rejected()
+
     def test_cited_file_missing_from_skill_folder(self):
         (self.root / AUDIT_ASSETS / "report.schema.json").rename(self.root / "report.schema.json")
         self.assert_rejected()
 
     def test_version_mismatch(self):
-        self.edit("CITATION.cff", "version: 0.2.0", "version: 9.9.9")
+        self.edit("CITATION.cff", "\nversion: ", "\nversion: 9.")
         self.assert_rejected()
 
 if __name__ == "__main__":

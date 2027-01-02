@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: appointment-reminders
+tags: [sensitive-data, defect, cross-file]
+context:
+  scaffold_script: setup.sh

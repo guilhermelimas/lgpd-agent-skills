@@ -1,0 +1,8 @@
+inputs:
+  - type: file
+    paths: ["/var/log/entregas/*.log"]
+outputs:
+  - type: https
+    url: ${OBSERVABILITY_URL}
+    headers:
+      authorization: ${OBSERVABILITY_TOKEN}

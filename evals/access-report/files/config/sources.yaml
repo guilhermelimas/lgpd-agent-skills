@@ -1,0 +1,9 @@
+sources:
+  - name: cadastro
+    query: "SELECT name, email, phone, birth_date, created_at FROM customers WHERE id = :id"
+  - name: pedidos
+    query: "SELECT number, total, created_at, status FROM orders WHERE customer_id = :id"
+  - name: notas_fiscais
+    query: "SELECT number, issued_at, total FROM invoices WHERE customer_id = :id"
+  - name: conversas
+    query: "SELECT m.sent_at, m.author_name, m.author_email, m.body FROM messages m JOIN thread_members t ON t.thread_id = m.thread_id WHERE t.customer_id = :id"

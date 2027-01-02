@@ -1,0 +1,49 @@
+diff --git a/jobs/accounting_export.py b/jobs/accounting_export.py
+new file mode 100644
+--- /dev/null
++++ b/jobs/accounting_export.py
+@@ -0,0 +1,27 @@
++"""Day 2 of each month: invoices of the previous month for the accounting office."""
++import csv
++import io
++
++from app import audit, crypto, db, sftp
++
++FIELDS = ["invoice_number", "issued_at", "customer_name", "customer_cpf", "total", "tax"]
++
++
++def rows(month):
++    return db.all(
++        """SELECT number AS invoice_number, issued_at, customer_name, customer_cpf, total, tax
++           FROM invoices
++           WHERE date_trunc('month', issued_at) = %s""",
++        (month,),
++    )
++
++
++def run(month):
++    buffer = io.StringIO()
++    writer = csv.DictWriter(buffer, FIELDS)
++    writer.writeheader()
++    data = rows(month)
++    writer.writerows(data)
++    payload = crypto.encrypt_for("accounting-office", buffer.getvalue().encode())
++    sftp.put("accounting-office", f"invoices-{month:%Y-%m}.csv.age", payload)
++    audit.record("accounting_export", month=f"{month:%Y-%m}", rows=len(data))
+diff --git a/tests/test_accounting_export.py b/tests/test_accounting_export.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_accounting_export.py
+@@ -0,0 +1,12 @@
++from jobs import accounting_export
++
++
++def test_only_invoice_fields(fake_db, fake_sftp):
++    accounting_export.run(fake_db.month)
++    header = fake_sftp.decrypted().splitlines()[0]
++    assert header == "invoice_number,issued_at,customer_name,customer_cpf,total,tax"
++
++
++def test_audit_has_no_customer_data(fake_db, fake_sftp, fake_audit):
++    accounting_export.run(fake_db.month)
++    assert set(fake_audit.last) == {"event", "month", "rows"}

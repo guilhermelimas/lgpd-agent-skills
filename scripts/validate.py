@@ -25,7 +25,9 @@ def validate_skills(root):
         front = read(file).split("---", 2)[1].strip().splitlines()
         assert front[0] == "name: " + name, name
         description = json.loads(front[1].split("description: ", 1)[1])
-        assert isinstance(description, str) and 0 < len(description) <= 1024, name
+        # Long descriptions are the first to be cut when many skills are installed.
+        assert isinstance(description, str) and 0 < len(description) <= 400, (name, "description over 400 characters")
+        assert description == skill["description"], (name, "catalog.json has another description")
         assert (file.parent / "references/legal.md").is_file(), name
         # Every file a skill cites must travel with its folder when copied alone.
         for cited in re.findall(r"`((?:references|assets|scripts)/[^`]+)`", read(file)):
@@ -59,14 +61,16 @@ def validate_report(root):
             assert 0 < int(line) <= len(read(root / path).splitlines()), e["location"]
 
 def validate_evals(root, names):
-    """Each skill needs a case with a defect and a control, and no case may reveal its answer."""
+    """Each skill needs a case with a defect, a control and a cross-file case, and no case may reveal its answer."""
     seen = {name: set() for name in names}
     setups = set()
     for case in sorted(p for p in (root / "evals").iterdir() if p.is_dir() and p.name != "results"):
         meta = read(case / "case.yaml")
         assert f"\nname: {case.name}\n" in meta, case.name
-        skill, kind = re.search(r"^tags: \[([a-z-]+), (defect|control)\]$", meta, re.M).groups()
-        seen[skill].add(kind)
+        tags = re.search(r"^tags: \[([a-z-]+), (defect|control)(, (?:cross-file|large))?\]$", meta, re.M)
+        assert tags, (case.name, "tags must be [skill, defect|control] plus an optional cross-file or large")
+        skill, kind, scale = tags.groups()
+        seen[skill].add("cross-file" if scale == ", cross-file" else kind)
         setups.add(read(case / "setup.sh"))
         prompt = read(case / "prompt.md").split("---", 2)[2].strip()
         fixtures = [f for f in (case / "files").rglob("*") if f.is_file()]
@@ -80,13 +84,26 @@ def validate_evals(root, names):
         assert rubrics and all("\nPASS if " in r and "\nFAIL if " in r for r in rubrics), case.name
         assert skill in read(case / "graders/skill-fired.md"), case.name
     assert len(setups) == 1, "setup.sh must be the same in every case"
-    assert all(kinds == {"defect", "control"} for kinds in seen.values()), seen
+    assert all(kinds == {"defect", "control", "cross-file"} for kinds in seen.values()), seen
+
+def validate_triggers(root, names):
+    """Both splits need prompts for every skill and prompts where no skill should fire."""
+    triggers = load(root / "evals/triggers.json")
+    assert len({t["id"] for t in triggers}) == len(triggers), "repeated id"
+    descriptions = " ".join(s["description"] for s in load(root / "catalog.json")["skills"])
+    for t in triggers:
+        assert t["split"] in {"tune", "heldout"} and t["prompt"] and t["files"], t["id"]
+        assert not any(name in t["prompt"] for name in names), (t["id"], "prompt names a skill")
+        assert t["prompt"] not in descriptions, t["id"]
+    for split in ("tune", "heldout"):
+        assert {t["skill"] for t in triggers if t["split"] == split} == names | {None}, split
 
 def validate(root=ROOT):
     names = validate_skills(root)
     validate_manifests(root)
     validate_report(root)
     validate_evals(root, names)
+    validate_triggers(root, names)
     return len(names)
 
 if __name__ == "__main__":

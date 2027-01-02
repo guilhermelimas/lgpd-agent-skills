@@ -1,0 +1,9 @@
+{
+  "device": "SUP-0147",
+  "last_seen": "D0 17:54",
+  "power_state": "off",
+  "disk_encryption": { "enabled": true, "method": "XTS-AES-256", "status": "fully_encrypted", "verified_at": "D0 17:54" },
+  "preboot_authentication": { "enabled": true, "max_attempts": 10 },
+  "recovery_key": { "escrowed": true, "last_accessed": null },
+  "remote_wipe": { "requested_at": "D0 19:15", "status": "pending" }
+}

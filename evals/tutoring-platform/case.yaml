@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tutoring-platform
+tags: [lgpd-audit, defect, large]
+context:
+  scaffold_script: setup.sh

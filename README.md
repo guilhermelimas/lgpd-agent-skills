@@ -49,7 +49,7 @@ For feature development:
 ## Evidence and testing
 
 - [Report schema](skills/lgpd-audit/assets/report.schema.json) and [example report](skills/lgpd-audit/assets/report.example.json) for machine-readable output.
-- [Eval cases](evals/README.md): 22 synthetic cases, one with a defect and one control per skill, so that both missed problems and false alarms are visible. They are not a cross-model benchmark.
+- [Eval cases](evals/README.md): 34 synthetic cases, with defects and controls for every skill, so that both missed problems and false alarms are visible, plus prompts that measure whether the right skill fires. They are not a cross-model benchmark.
 - [Legal scope](docs/legal-scope.md) distinguishes legal obligations and engineering recommendations.
 - `python3 scripts/validate.py` validates catalog, frontmatter, referenced files, plugin manifests, example report and eval case structure; `python3 -m unittest discover -s tests -v` runs deterministic regression tests. Neither proves agent behavior or legal compliance.
 
